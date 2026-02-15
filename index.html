@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Viewer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Resume Viewer</h1>
+        <p class="subtitle">Upload and view resumes in HTML format</p>
+
+        <div class="controls">
+            <h2>Upload Resume</h2>
+            <div class="upload-area" id="upload-area">
+                <div class="upload-icon">📄</div>
+                <p class="upload-text">Drag & drop your resume here or click to browse</p>
+                <p class="upload-hint">Supports PDF, DOCX, TXT, and HTML files</p>
+                <input type="file" id="file-input" accept=".pdf,.docx,.txt,.html,.doc" hidden>
+            </div>
+
+            <div class="file-info" id="file-info" style="display: none;">
+                <div class="file-details">
+                    <span class="file-name" id="file-name"></span>
+                    <span class="file-size" id="file-size"></span>
+                </div>
+                <button class="btn btn-small btn-secondary" id="clear-file">Remove</button>
+            </div>
+
+            <button id="view-resume" class="btn" style="display: none;">View Resume</button>
+        </div>
+
+        <div class="viewer-container" id="viewer-container" style="display: none;">
+            <div class="viewer-header">
+                <h3>Resume Preview</h3>
+                <div class="viewer-actions">
+                    <button class="btn btn-small" id="download-html">Download as HTML</button>
+                    <button class="btn btn-small btn-secondary" id="print-resume">Print</button>
+                    <button class="btn btn-small btn-secondary" id="close-viewer">Close</button>
+                </div>
+            </div>
+            <div class="resume-viewer" id="resume-viewer">
+                <div class="empty-state">No resume loaded yet</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
